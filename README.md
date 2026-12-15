@@ -45,7 +45,7 @@ The builder generates a Components V2 message payload using message flag `32768`
 
 ## Current scope
 
-The visual editor currently provides container, text display, section, media gallery, separator, and link-button action row blocks. Container children are currently represented by a starter text node in the generated payload; nested container editing and full Discord component-schema coverage can be added in a later iteration.
+The visual editor currently provides container (with editable text content), text display, section, media gallery, separator, and link-button action row blocks. This is an initial implementation rather than complete coverage of every Discord component schema.
 
 ## License
 
