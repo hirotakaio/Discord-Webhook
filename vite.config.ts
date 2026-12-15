@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  // The repository is published at /Discord-Webhook/ on GitHub Pages.
-  base: "/Discord-Webhook/",
+  // Relative asset paths work both on GitHub project pages and custom domains.
+  base: "./",
   plugins: [react()],
 });
