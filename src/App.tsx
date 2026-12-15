@@ -8,11 +8,7 @@ const initialComponents: BuilderComponent[] = [
     kind: "container",
     accentColor: "#5865f2",
     spoiler: false,
-  },
-  {
-    id: makeId(),
-    kind: "text",
-    content: "**Welcome!**\nThis container has no accent color — toggle it on in the panel.",
+    content: "**Welcome!**\nThis is a Components V2 container. Customize the text and accent color.",
   },
 ];
 
@@ -156,6 +152,7 @@ function App() {
                   {item.accentColor && <label className="color-row">Accent color <input type="color" value={item.accentColor} onChange={event => update(item.id, { accentColor: event.target.value })} /></label>}
                   <label className="toggle-row"><span><strong>Spoiler</strong><small>Hide container contents until clicked</small></span><input type="checkbox" checked={Boolean(item.spoiler)} onChange={event => update(item.id, { spoiler: event.target.checked })} /></label>
                 </div>}
+                {item.kind === "container" && <div className="field component-field"><label>CONTAINER CONTENT <span>(MARKDOWN SUPPORTED)</span></label><textarea rows={3} value={item.content || ""} onChange={event => update(item.id, { content: event.target.value })} placeholder="Write inside the container..." /></div>}
 
                 {item.kind === "text" && <div className="field component-field"><label>CONTENT <span>(MARKDOWN SUPPORTED)</span></label><textarea rows={3} value={item.content || ""} onChange={event => update(item.id, { content: event.target.value })} placeholder="Write your message..." /></div>}
                 {item.kind === "section" && <div className="field component-field"><label>SECTION TEXT</label><textarea rows={3} value={item.content || ""} onChange={event => update(item.id, { content: event.target.value })} /><div className="field-grid compact"><div className="field"><label>LINK LABEL</label><input value={item.accessoryLabel || ""} onChange={event => update(item.id, { accessoryLabel: event.target.value })} /></div><div className="field"><label>LINK URL</label><input value={item.accessoryUrl || ""} onChange={event => update(item.id, { accessoryUrl: event.target.value })} /></div></div></div>}
@@ -208,7 +205,7 @@ function App() {
 }
 
 function PreviewComponent({ item }: { item: BuilderComponent }) {
-  if (item.kind === "container") return <div className={`preview-container ${item.spoiler ? "spoiler" : ""}`} style={item.accentColor ? { borderLeftColor: item.accentColor } : undefined}><span className="container-placeholder">Container</span>{item.spoiler && <span className="spoiler-label">SPOILER</span>}</div>;
+  if (item.kind === "container") return <div className={`preview-container ${item.spoiler ? "spoiler" : ""}`} style={item.accentColor ? { borderLeftColor: item.accentColor } : undefined}><div className="preview-text">{(item.content || "Container content").split("\\n").map((line, index) => <p key={index}>{renderInline(line)}</p>)}</div>{item.spoiler && <span className="spoiler-label">SPOILER</span>}</div>;
   if (item.kind === "text") return <div className="preview-text">{(item.content || "").split("\n").map((line, index) => <p key={index}>{renderInline(line)}</p>)}</div>;
   if (item.kind === "section") return <div className="preview-section"><div className="preview-text">{(item.content || "").split("\n").map((line, index) => <p key={index}>{renderInline(line)}</p>)}</div>{item.accessoryLabel && <a href={item.accessoryUrl || "#"} onClick={event => event.preventDefault()} className="preview-link-button">{item.accessoryLabel} ↗</a>}</div>;
   if (item.kind === "gallery") return <div className="preview-gallery">{(item.galleryUrls || []).map(url => <img key={url} src={url} alt="Webhook gallery item" onError={event => { event.currentTarget.style.display = "none"; }} />)}</div>;
