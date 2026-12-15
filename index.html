@@ -6,9 +6,20 @@
     <meta name="theme-color" content="#17181c" />
     <meta name="description" content="A visual builder for Discord webhook messages and Components V2 payloads." />
     <title>Webhook Studio — Discord Webhook Builder</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #17181c; color: #e7e9ed; font-family: system-ui, sans-serif; }
+      #root { min-height: 100vh; }
+      .boot-message { min-height: 100vh; display: grid; place-content: center; text-align: center; color: #aeb4c1; padding: 24px; box-sizing: border-box; }
+      .boot-message strong { color: #f4f5f8; font-size: 20px; margin-bottom: 8px; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <main class="boot-message">
+        <strong>Webhook Studio</strong>
+        <span>Loading the message builder…</span>
+      </main>
+    </div>
+    <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>
