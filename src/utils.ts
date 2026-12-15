@@ -12,7 +12,7 @@ export function makeComponent(kind: BuilderComponent["kind"]): BuilderComponent 
   const base: BuilderComponent = { id: makeId(), kind };
   switch (kind) {
     case "container":
-      return { ...base, accentColor: "#5865f2", spoiler: false };
+      return { ...base, accentColor: "#5865f2", spoiler: false, content: "Write something inside this container." };
     case "text":
       return { ...base, content: "**Welcome!**\nThis is a text display component." };
     case "section":
@@ -40,7 +40,7 @@ function buildNode(item: BuilderComponent): Record<string, unknown> {
         type: 17,
         ...(hexToInteger(item.accentColor) !== undefined ? { accent_color: hexToInteger(item.accentColor) } : {}),
         ...(item.spoiler ? { spoiler: true } : {}),
-        components: [{ type: 10, content: "Container content goes here." }],
+        components: [{ type: 10, content: item.content || " " }],
       };
     case "text":
       return { type: 10, content: item.content || " " };
